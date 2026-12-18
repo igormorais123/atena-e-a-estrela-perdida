@@ -1,0 +1,56 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121733"><title>Atena e a Estrela Perdida</title><link rel="icon" href="0.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 24% 42%,#33497966,transparent 60%),radial-gradient(ellipse at 95% 90%,#58356377,transparent 55%),#0e142f;color:#fff3dc;font:16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:22px 4vw;--gold:#ffda8c}#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}#sky i{position:absolute;color:#ffdd9b;animation:glow 4s ease-in-out infinite alternate}@keyframes glow{from{opacity:.18}to{opacity:.82}}
+main{width:min(1120px,100%);position:relative}header,footer,.row,button,.line{display:flex;align-items:center;justify-content:center;gap:12px}header{justify-content:space-between;margin-bottom:20px}button{color:inherit;font:inherit;font-weight:650;background:#242c50;border:1px solid #ffffff32;border-radius:17px;padding:12px 16px;cursor:pointer;min-height:46px;touch-action:manipulation;transition:.18s}button:hover,button:focus-visible{border-color:var(--gold);filter:brightness(1.14)}button:active{transform:scale(.96)}svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon{padding:10px;border-radius:50%;width:46px}.gold,.lit{background:linear-gradient(#ffe6a2,#ffbb58);color:#412443;box-shadow:0 4px #b66b40,0 7px 28px #ffb54a26;border:1px solid #fff1bb}.lit{transform:translateY(-3px)}.brand,.label{color:var(--gold);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:2px}.brand{display:flex;align-items:center;gap:10px}.brand b{font-size:26px}
+article{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:4.5%;padding:26px;background:linear-gradient(130deg,#28345aee,#181b3cee);border:1px solid #ffdc9140;border-radius:36px;box-shadow:0 26px 80px #05071d77}
+figure{margin:0;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 0 0 2px #ffd89090;isolation:isolate}img{width:100%;height:100%;display:block;object-fit:cover}figure img{aspect-ratio:1.24;min-height:420px}figure:after{content:"";position:absolute;inset:8px;border:1px solid #fff1ae6b;border-radius:18px;pointer-events:none}
+section{text-align:center;padding:15px 12px 15px 0}h1,h2{font-family:Georgia,serif;margin:12px 0;font-weight:normal;line-height:1.05;text-wrap:balance}h1{font-size:clamp(56px,7.8vw,108px);letter-spacing:-.045em;text-shadow:0 5px 0 #100f2d}h1 span{display:block;font-size:.41em;letter-spacing:-.025em;color:var(--gold);font-style:italic}h2{font-size:clamp(28px,3vw,42px)}.line{margin:20px auto;color:var(--gold)}.line:before,.line:after{content:"";width:24%;height:1px;background:linear-gradient(90deg,transparent,#ffda8c)}.line:after{transform:rotate(180deg)}
+#start{width:min(300px,100%);margin:24px auto 16px;font-size:21px;border-radius:99px;padding:17px}small,footer{color:#c6c9e1;font-size:14px}footer{margin-top:22px}p{line-height:1.56;font-size:17px;color:#e2e3f3;text-align:left}#opts{display:grid;gap:10px;margin-top:18px}#opts button{justify-content:flex-start;text-align:left;width:100%;background-color:#333d68}#opts b{font-size:24px}#opts em{margin-left:auto;font:14px system-ui;opacity:.8;border:1px solid;border-radius:50%;padding:2px 7px}progress{width:100%;height:5px;accent-color:var(--gold);margin:8px 0 16px}dialog{background:#1c2344;color:inherit;border:1px solid #ffd69270;border-radius:24px;width:min(640px,94%);max-height:84svh}dialog::backdrop{background:#060820cb}#list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}#list button{font-size:14px;padding:10px}button:disabled{opacity:.5;cursor:default}#resume{margin:auto}#count{color:var(--gold)}[hidden]{display:none!important}
+@media(max-width:820px){body{padding:14px 4vw;align-items:start}main{max-width:560px}article{display:block;padding:10px;border-radius:25px}figure{border-radius:18px}figure img{aspect-ratio:1.52;min-height:0}section{padding:18px 6px 10px}header{margin-bottom:14px}h1{font-size:76px}h2{margin:8px 0}p{font-size:16px}footer{margin:16px auto}.line{margin:10px auto}#start{margin:16px auto;padding:13px}.brand{letter-spacing:1px;font-size:11px}.row{gap:8px}#opts{margin-top:12px}#opts button{padding:9px 13px}progress{margin:6px 0 10px}#caption{margin:12px 4px}.playing figure img{max-height:34svh}.playing section{display:flex;flex-direction:column}.playing p{order:5}.playing .label{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div id="sky" aria-hidden="true"></div><main><header><div class="brand" id="logo"><b>✧</b> Contos do Olimpo</div><button hidden class="icon" id="home" aria-label="Início"></button><div class="row"><button id="album" aria-label="Álbum de finais">⭐ <span id="count"></span></button><button class="icon" id="music" aria-label="Música"></button></div></header>
+<article><figure><img src="0.webp" id="art" alt="Atena e a corujinha Pipa"></figure>
+<section id="cover"><div class="label">Uma aventura narrada</div><h1>Atena<span>e a Estrela Perdida</span></h1><div class="line">✦</div><small>Você escolhe o caminho da história</small><button class="gold" id="start">▶　Jogar</button><button id="resume" hidden>Continuar aventura</button></section>
+<section hidden id="game"><div id="chapter" class="label"></div><h2 id="title"></h2><p id="caption" hidden></p><progress value="0" max="1" id="bar"></progress><div class="row"><button id="back" class="icon" aria-label="Escolha anterior"></button><button id="repeat" class="icon" aria-label="Ouvir de novo"></button><button class="icon gold" id="pause" aria-label="Pausar"></button><button class="icon" id="read" aria-label="Mostrar texto">Aa</button></div><div id="opts"></div></section></article><footer id="hint">🎧　Ative o som e toque em Jogar</footer></main>
+<dialog id="modal"><header><h2>Álbum de finais</h2><button id="close" class="icon" aria-label="Fechar">×</button></header><small>24 finais · 2 presentes mágicos · 48 caminhos</small><div id="list"></div></dialog>
+<audio id="voice" playsinline></audio><script src="story.js"></script>
+<script>
+const $=id=>document.getElementById(id),v=$('voice'),icons={home:'M3 11L12 3L21 11V21H15V14H9V21H3Z',pause:'M8 5V19M16 5V19',play:'M6 4L20 12L6 20Z',repeat:'M4 10A8 8 0 1 1 5 17M4 4V10H10',back:'M20 12H4M11 5L4 12L11 19',music:'M9 17V5L20 3V15M9 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0a3 3 0 1 1 6 0'}
+function ico(id,name=id){$(id).innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>'}
+for(let id of ['home','pause','back','repeat','music'])ico(id)
+for(let i=0;i<120;i++)$('sky').innerHTML+='<i style="top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;font-size:'+(4+Math.random()*12)+'px;animation-delay:-'+Math.random()*5+'s">✦</i>'
+let ctx,music=false,n=0
+function bell(f,g=.04){if(!ctx)return;let o=ctx.createOscillator(),a=ctx.createGain(),t=ctx.currentTime;o.frequency.value=f;o.connect(a);a.connect(ctx.destination);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.035);a.gain.exponentialRampToValueAtTime(.0001,t+2);o.start();o.stop(t+2)}
+$('music').onclick=()=>{ctx??=new AudioContext();ctx.resume();music=!music;$('music').classList.toggle('gold',music);$('music').setAttribute('aria-pressed',music);if(music)bell(660)}
+setInterval(()=>{if(music&&!document.hidden&&!$('modal').open){let a=[294,440,587,740,659,440,330,494,587,440,392,587,784,740,494,440];bell(a[n++%16],.018)}},850)
+function get(k){try{return localStorage.getItem('lume-'+k)||''}catch{return ''}}
+function save(k,s){try{localStorage.setItem('lume-'+k,s)}catch{}}
+let path='',node,found=new Set(get('found').split(',').filter(k=>book[k]?.sub)),saved=get('save')
+function key(p){return p.length===5?p:p.slice(1)||p||'r'}
+function stats(){$('count').textContent=found.size+' / 48'}
+function home(){v.pause();$('game').hidden=$('home').hidden=true;$('cover').hidden=$('logo').hidden=false;$('art').src='0.webp';$('art').alt='Atena e Pipa no telhado';$('hint').textContent='🎧　Ative o som e toque em Jogar';$('resume').hidden=!saved||!book[key(saved)];document.body.classList.remove('playing');scrollTo(0,0)}
+function play(){v.play().catch(e=>{if(e.name!=='AbortError')$('hint').textContent='Toque em ▶ para ouvir'})}
+function show(p){
+ path=p;node=book[key(p)];saved=p;save('save',p);let end=!!node.sub
+ if(end){found.add(p);save('found',[...found].join(','));stats()}
+ document.body.classList.add('playing');$('cover').hidden=$('logo').hidden=true;$('game').hidden=$('home').hidden=false
+ $('art').src=node.img+'.webp';$('art').alt=node.title;$('chapter').textContent=(p?(p[0]==='f'?'🧶 ':'🪞 '):'✦ ')+(end?'Final · '+node.sub:'Escolha '+(p.length+1)+' de 5')
+ $('title').textContent=node.title;$('caption').textContent=node.text;$('bar').value=0;$('back').disabled=!p
+ $('opts').replaceChildren();(end?['↩️ Escolher de novo','🏠 Início']:node.opts).forEach((s,i)=>{
+ let b=document.createElement('button'),[emoji,...rest]=s.split(' ');b.innerHTML='<b>'+emoji+'</b>'+rest.join(' ')+'<em>'+(i+1)+'</em>'
+ b.onclick=()=>end?(i?home():prev()):show(path+(path?'abc':'fm')[i]);$('opts').append(b)})
+ $('hint').textContent=end?'✦　Final no álbum　✦':'Ouça e toque na sua escolha'
+ v.src=key(p)+'.mp3';play();scrollTo(0,0)
+}
+v.ontimeupdate=()=>{if(!node)return;$('bar').value=v.currentTime/v.duration||0;let i=node.marks.filter(t=>v.currentTime>=t).length-1;[...$('opts').children].forEach((b,j)=>b.classList.toggle('lit',!node.sub&&!v.ended&&j===i))}
+v.onplay=v.onpause=()=>{ico('pause',v.paused?'play':'pause');$('pause').setAttribute('aria-label',v.paused?'Ouvir':'Pausar')}
+v.onended=()=>{v.ontimeupdate();$('hint').textContent=node.sub?'✦　Fim　✦':'Qual caminho você escolhe?'}
+v.onerror=()=>{$('hint').textContent='Áudio indisponível · toque em ▶ para tentar de novo';$('caption').hidden=false}
+function prev(){if(path)show(path.slice(0,-1))}
+$('start').onclick=()=>show('');$('resume').onclick=()=>show(saved);$('back').onclick=prev;$('home').onclick=home
+$('repeat').onclick=()=>{v.currentTime=0;play()};$('pause').onclick=()=>{if(v.error)v.load();v.paused?play():v.pause()}
+$('read').onclick=()=>{$('caption').hidden=!$('caption').hidden;$('read').classList.toggle('lit',!$('caption').hidden)}
+$('album').onclick=()=>{v.pause();$('list').replaceChildren();for(let k of Object.keys(book).filter(k=>book[k].sub)){let b=document.createElement('button');b.disabled=!found.has(k);b.textContent=(k[0]==='f'?'🧶 ':'🪞 ')+(b.disabled?'✧ ✧ ✧':book[k].title);b.onclick=()=>{$('modal').close();show(k)};$('list').append(b)}$('modal').showModal()}
+$('close').onclick=()=>$('modal').close();stats();home()
+</script></html>
