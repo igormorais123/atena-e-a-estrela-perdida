@@ -13,10 +13,10 @@ section{text-align:center;padding:15px 12px 15px 0}h1,h2{font-family:Georgia,ser
 </style>
 <div id="sky" aria-hidden="true"></div><main><header><div class="brand" id="logo"><b>✧</b> Contos do Olimpo</div><button hidden class="icon" id="home" aria-label="Início"></button><div class="row"><button id="album" aria-label="Álbum de finais">⭐ <span id="count"></span></button><button class="icon" id="music" aria-label="Música"></button></div></header>
 <article><figure><img src="0.webp" id="art" alt="Atena e a corujinha Pipa"></figure>
-<section id="cover"><div class="label">Uma aventura narrada</div><h1>Atena<span>e a Estrela Perdida</span></h1><div class="line">✦</div><small>Você escolhe o caminho da história</small><button class="gold" id="start">▶　Jogar</button><button id="resume" hidden>▶ Continuar aventura</button></section>
+<section id="cover"><div class="label">Uma aventura narrada</div><h1>Atena<span>e a Estrela Perdida</span></h1><div class="line">✦</div><small>Você escolhe o caminho da história</small><button class="gold" id="start">▶　Jogar</button><button id="resume" hidden>🔖 Continuar aventura</button></section>
 <section hidden id="game"><div id="chapter" class="label"></div><h2 id="title"></h2><p id="caption" hidden></p><div id="steps"></div><progress value="0" max="1" id="bar"></progress><div class="row"><button id="back" class="icon" aria-label="Escolha anterior"></button><button id="repeat" class="icon" aria-label="Ouvir de novo"></button><button class="icon gold" id="pause" aria-label="Pausar"></button><button class="icon" id="read" aria-label="Mostrar texto">Aa</button></div><div id="opts"></div></section></article><footer id="hint">🎧　Ative o som e toque em Jogar</footer></main>
 <dialog id="modal"><header><h2>Álbum de finais</h2><button id="close" class="icon" aria-label="Fechar">×</button></header><small>24 finais · 2 presentes mágicos · 48 combinações no álbum</small><div id="list"></div></dialog>
-<audio id="voice" playsinline></audio><script src="v2/story.js"></script>
+<audio id="voice" playsinline></audio><script src="v2/story.js?rev=3"></script>
 <script>
 const $=id=>document.getElementById(id),v=$('voice'),icons={home:'M3 11L12 3L21 11V21H15V14H9V21H3Z',pause:'M8 5V19M16 5V19',play:'M6 4L20 12L6 20Z',repeat:'M4 10A8 8 0 1 1 5 17M4 4V10H10',back:'M20 12H4M11 5L4 12L11 19',music:'M9 17V5L20 3V15M9 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0a3 3 0 1 1 6 0'}
 function ico(id,name=id){$(id).innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>'}
@@ -53,8 +53,8 @@ function display(last){
  $('caption').textContent=last?node.variants[path[12]].text:node.text
  $('chapter').textContent=(path?(path[0]==='f'?'🧶 ':'🪞 '):'✦ ')+(node.sub?(last?'Epílogo':'Final'):(path.length<9?'Atenas':{a:'Bosque',b:'Mar',c:'Céu'}[path[8]])+' · '+(path.length+1)+' de 16')
 }
-function show(p){
- path=p;let k=key(p);node=book[k];saved=p;save('save',p);save('v2','1');let end=!!node.sub
+function show(p,preview=false){
+ path=p;let k=key(p);node=book[k];if(!preview){saved=p;save('save',p);save('v2','1')}let end=!!node.sub
  if(end){found.add(k);save('found',[...found].join(','));save('route'+k,p);stats()}
  document.body.classList.add('playing');$('game').hidden=$('home').hidden=false;$('cover').hidden=$('logo').hidden=true
  part=-1;solo=-1;display(false);$('bar').value=0;$('back').disabled=!p
@@ -67,7 +67,7 @@ function show(p){
  row.append(b,listen);$('opts').append(row)
  })
  $('hint').textContent=end?'✦　Final no álbum　✦':'🔊 Ouça a opção · Toque na figura para escolher'
- v.src='v2/'+k+(end?p[12]:'')+'.mp3';play();scrollTo(0,0)
+ v.src='v2/'+k+(end?p[12]:'')+'.mp3?rev=3';play();scrollTo(0,0)
 }
 v.ontimeupdate=()=>{if(!node)return;$('bar').value=v.currentTime/v.duration||0
  if(node.sub){display(v.currentTime>=node.variants[path[12]].marks[0]);return}
@@ -80,6 +80,6 @@ function prev(){if(path)show(path.slice(0,-1))}
 $('start').onclick=()=>show('');$('resume').onclick=()=>show(saved);$('back').onclick=prev;$('home').onclick=home
 $('repeat').onclick=()=>{solo=-1;v.currentTime=0;play()};$('pause').onclick=()=>{if(v.error)v.load();v.paused?play():v.pause()}
 $('read').onclick=()=>{$('caption').hidden=!$('caption').hidden;$('read').classList.toggle('lit',!$('caption').hidden)}
-$('album').onclick=()=>{v.pause();$('list').replaceChildren();for(let k of Object.keys(book).filter(k=>book[k].sub)){let b=document.createElement('button');b.disabled=!found.has(k);b.textContent=(k[0]==='f'?'🧶 ':'🪞 ')+(b.disabled?'✧ ✧ ✧':book[k].title);b.onclick=()=>{$('modal').close();show(get('route'+k)||expand(k))};if(!b.disabled){let im=new Image();im.src=book[k].img+'.webp';im.alt='';b.prepend(im)}$('list').append(b)}$('modal').showModal()}
+$('album').onclick=()=>{v.pause();$('list').replaceChildren();for(let k of Object.keys(book).filter(k=>book[k].sub)){let b=document.createElement('button');b.disabled=!found.has(k);b.textContent=(k[0]==='f'?'🧶 ':'🪞 ')+(b.disabled?'✧ ✧ ✧':book[k].title);b.onclick=()=>{$('modal').close();show(get('route'+k)||expand(k),true)};if(!b.disabled){let im=new Image();im.src=book[k].img+'.webp';im.alt='';b.prepend(im)}$('list').append(b)}$('modal').showModal()}
 $('close').onclick=()=>$('modal').close();stats();home()
 </script></html>
