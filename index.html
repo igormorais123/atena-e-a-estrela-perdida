@@ -8,13 +8,15 @@ section{text-align:center;padding:15px 12px 15px 0}h1,h2{font-family:Georgia,ser
 #start{width:min(300px,100%);margin:24px auto 16px;font-size:21px;border-radius:99px;padding:17px}small,footer{color:#c6c9e1;font-size:14px}footer{margin-top:22px}p{line-height:1.56;font-size:17px;color:#e2e3f3;text-align:left}#opts{display:grid;gap:10px;margin-top:18px}#opts button{justify-content:flex-start;text-align:left;width:100%;background-color:#333d68}#opts b{font-size:24px}#opts em{margin-left:auto;font:14px system-ui;opacity:.8;border:1px solid;border-radius:50%;padding:2px 7px}progress{width:100%;height:5px;accent-color:var(--gold);margin:8px 0 16px}dialog{background:#1c2344;color:inherit;border:1px solid #ffd69270;border-radius:24px;width:min(640px,94%);max-height:84svh}dialog::backdrop{background:#060820cb}#list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}#list button{font-size:14px;padding:10px}button:disabled{opacity:.5;cursor:default}#resume{margin:auto}#count{color:var(--gold)}[hidden]{display:none!important}
 @media(max-width:820px){body{padding:14px 4vw;align-items:start}main{max-width:560px}article{display:block;padding:10px;border-radius:25px}figure{border-radius:18px}figure img{aspect-ratio:1.52;min-height:0}section{padding:18px 6px 10px}header{margin-bottom:14px}h1{font-size:76px}h2{margin:8px 0}p{font-size:16px}footer{margin:16px auto}.line{margin:10px auto}#start{margin:16px auto;padding:13px}.brand{letter-spacing:1px;font-size:11px}.row{gap:8px}#opts{margin-top:12px}#opts button{padding:9px 13px}progress{margin:6px 0 10px}#caption{margin:12px 4px}.playing figure img{max-height:34svh}.playing section{display:flex;flex-direction:column}.playing p{order:5}.playing .label{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#steps{display:flex;gap:4px;justify-content:center;margin:9px 0 3px}#steps i{width:4%;height:4px;background:#535675;border-radius:5px}#steps .on{background:#ffda8c}
+.pair{display:flex;gap:6px}.pair button:first-child{flex:1}.pair button:last-child{width:50px!important;justify-content:center!important;padding:5px!important}#list button{flex-direction:column}#list img{height:auto;aspect-ratio:1.5;border-radius:8px}#list button:disabled{min-height:74px}#art{aspect-ratio:1.5}#opts b{min-width:30px}.pulse{animation:flash .8s alternate infinite}@keyframes flash{to{box-shadow:0 0 24px #ffca60}}@media(max-width:820px){.playing #art{max-height:31svh}.playing section{padding-top:10px}.playing h2{font-size:25px}.playing #steps{margin-top:3px}.playing #opts button{font-size:15px}.playing #caption{order:5}}@media(max-height:650px) and (max-width:820px){.playing #art{max-height:26svh}.playing #opts{gap:5px}.playing header{margin-bottom:7px}}
 </style>
 <div id="sky" aria-hidden="true"></div><main><header><div class="brand" id="logo"><b>✧</b> Contos do Olimpo</div><button hidden class="icon" id="home" aria-label="Início"></button><div class="row"><button id="album" aria-label="Álbum de finais">⭐ <span id="count"></span></button><button class="icon" id="music" aria-label="Música"></button></div></header>
 <article><figure><img src="0.webp" id="art" alt="Atena e a corujinha Pipa"></figure>
-<section id="cover"><div class="label">Uma aventura narrada</div><h1>Atena<span>e a Estrela Perdida</span></h1><div class="line">✦</div><small>Você escolhe o caminho da história</small><button class="gold" id="start">▶　Jogar</button><button id="resume" hidden>Continuar aventura</button></section>
-<section hidden id="game"><div id="chapter" class="label"></div><h2 id="title"></h2><p id="caption" hidden></p><progress value="0" max="1" id="bar"></progress><div class="row"><button id="back" class="icon" aria-label="Escolha anterior"></button><button id="repeat" class="icon" aria-label="Ouvir de novo"></button><button class="icon gold" id="pause" aria-label="Pausar"></button><button class="icon" id="read" aria-label="Mostrar texto">Aa</button></div><div id="opts"></div></section></article><footer id="hint">🎧　Ative o som e toque em Jogar</footer></main>
-<dialog id="modal"><header><h2>Álbum de finais</h2><button id="close" class="icon" aria-label="Fechar">×</button></header><small>24 finais · 2 presentes mágicos · 48 caminhos</small><div id="list"></div></dialog>
-<audio id="voice" playsinline></audio><script src="story.js"></script>
+<section id="cover"><div class="label">Uma aventura narrada</div><h1>Atena<span>e a Estrela Perdida</span></h1><div class="line">✦</div><small>Você escolhe o caminho da história</small><button class="gold" id="start">▶　Jogar</button><button id="resume" hidden>▶ Continuar aventura</button></section>
+<section hidden id="game"><div id="chapter" class="label"></div><h2 id="title"></h2><p id="caption" hidden></p><div id="steps"></div><progress value="0" max="1" id="bar"></progress><div class="row"><button id="back" class="icon" aria-label="Escolha anterior"></button><button id="repeat" class="icon" aria-label="Ouvir de novo"></button><button class="icon gold" id="pause" aria-label="Pausar"></button><button class="icon" id="read" aria-label="Mostrar texto">Aa</button></div><div id="opts"></div></section></article><footer id="hint">🎧　Ative o som e toque em Jogar</footer></main>
+<dialog id="modal"><header><h2>Álbum de finais</h2><button id="close" class="icon" aria-label="Fechar">×</button></header><small>24 finais · 2 presentes mágicos · 48 combinações no álbum</small><div id="list"></div></dialog>
+<audio id="voice" playsinline></audio><script src="v2/story.js"></script>
 <script>
 const $=id=>document.getElementById(id),v=$('voice'),icons={home:'M3 11L12 3L21 11V21H15V14H9V21H3Z',pause:'M8 5V19M16 5V19',play:'M6 4L20 12L6 20Z',repeat:'M4 10A8 8 0 1 1 5 17M4 4V10H10',back:'M20 12H4M11 5L4 12L11 19',music:'M9 17V5L20 3V15M9 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0a3 3 0 1 1 6 0'}
 function ico(id,name=id){$(id).innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>'}
@@ -27,30 +29,57 @@ setInterval(()=>{if(music&&!document.hidden&&!$('modal').open){let a=[294,440,58
 function get(k){try{return localStorage.getItem('lume-'+k)||''}catch{return ''}}
 function save(k,s){try{localStorage.setItem('lume-'+k,s)}catch{}}
 let path='',node,found=new Set(get('found').split(',').filter(k=>book[k]?.sub)),saved=get('save')
-function key(p){return p.length===5?p:p.slice(1)||p||'r'}
-function stats(){$('count').textContent=found.size+' / 48'}
-function home(){v.pause();$('game').hidden=$('home').hidden=true;$('cover').hidden=$('logo').hidden=false;$('art').src='0.webp';$('art').alt='Atena e Pipa no telhado';$('hint').textContent='🎧　Ative o som e toque em Jogar';$('resume').hidden=!saved||!book[key(saved)];document.body.classList.remove('playing');scrollTo(0,0)}
-function play(){v.play().catch(e=>{if(e.name!=='AbortError')$('hint').textContent='Toque em ▶ para ouvir'})}
-function show(p){
- path=p;node=book[key(p)];saved=p;save('save',p);let end=!!node.sub
- if(end){found.add(p);save('found',[...found].join(','));stats()}
- document.body.classList.add('playing');$('cover').hidden=$('logo').hidden=true;$('game').hidden=$('home').hidden=false
- $('art').src=node.img+'.webp';$('art').alt=node.title;$('chapter').textContent=(p?(p[0]==='f'?'🧶 ':'🪞 '):'✦ ')+(end?'Final · '+node.sub:'Escolha '+(p.length+1)+' de 5')
- $('title').textContent=node.title;$('caption').textContent=node.text;$('bar').value=0;$('back').disabled=!p
- $('opts').replaceChildren();(end?['↩️ Escolher de novo','🏠 Início']:node.opts).forEach((s,i)=>{
- let b=document.createElement('button'),[emoji,...rest]=s.split(' ');b.innerHTML='<b>'+emoji+'</b>'+rest.join(' ')+'<em>'+(i+1)+'</em>'
- b.onclick=()=>end?(i?home():prev()):show(path+(path?'abc':'fm')[i]);$('opts').append(b)})
- $('hint').textContent=end?'✦　Final no álbum　✦':'Ouça e toque na sua escolha'
- v.src=key(p)+'.mp3';play();scrollTo(0,0)
+function key(p){
+ let n=p.length,r=p[8],last=p.at(-1)
+ if(!n)return 'r'
+ if(n===1)return p==='f'?'1a':'1b'
+ if(n<=8)return (n===7?'x'+p[0]:'')+n+last
+ if(n===9)return 'x'+p[3]+r
+ if(n<=13)return r+(n-9)+last
+ return (n===16?p[0]:'')+r+p.slice(13)
 }
-v.ontimeupdate=()=>{if(!node)return;$('bar').value=v.currentTime/v.duration||0;let i=node.marks.filter(t=>v.currentTime>=t).length-1;[...$('opts').children].forEach((b,j)=>b.classList.toggle('lit',!node.sub&&!v.ended&&j===i))}
+function expand(k){return k[0]+'aaaaaaa'+k[1]+'aaaa'+k.slice(2)}
+if(saved && saved.length<=5 && !get('v2'))saved=saved.length===1?saved:expand(saved).slice(0,11+saved.length)
+function stats(){$('count').textContent=found.size+' / 48'}
+function home(){node=null;v.pause();$('game').hidden=$('home').hidden=true;$('cover').hidden=$('logo').hidden=false;$('art').src='0.webp';$('art').alt='Atena e Pipa no telhado';$('hint').textContent='🎧　Ative o som e toque em Jogar';$('resume').hidden=!saved||!book[key(saved)];document.body.classList.remove('playing');scrollTo(0,0)}
+function play(){$('pause').classList.remove('pulse');v.play().catch(e=>{if(e.name!=='AbortError') $('pause').classList.add('pulse'),$('hint').textContent='Toque em ▶ para ouvir'})}
+function choose(i){show(path+(path.length===0?'fm':'abc')[i])}
+let part=-1,solo=-1
+function display(last){
+ if(part===last)return
+ part=last
+ let img=last?node.last:node.img,title=last?node.sub:node.title
+ $('art').src=img+'.webp';$('art').alt=title;$('title').textContent=title
+ $('caption').textContent=last?node.variants[path[12]].text:node.text
+ $('chapter').textContent=(path?(path[0]==='f'?'🧶 ':'🪞 '):'✦ ')+(node.sub?(last?'Epílogo':'Final'):(path.length<9?'Atenas':{a:'Bosque',b:'Mar',c:'Céu'}[path[8]])+' · '+(path.length+1)+' de 16')
+}
+function show(p){
+ path=p;let k=key(p);node=book[k];saved=p;save('save',p);save('v2','1');let end=!!node.sub
+ if(end){found.add(k);save('found',[...found].join(','));save('route'+k,p);stats()}
+ document.body.classList.add('playing');$('game').hidden=$('home').hidden=false;$('cover').hidden=$('logo').hidden=true
+ part=-1;solo=-1;display(false);$('bar').value=0;$('back').disabled=!p
+ $('steps').innerHTML=Array.from({length:16},(_,i)=>'<i class="'+(i<=p.length?'on':'')+'"></i>').join('')
+ $('opts').replaceChildren();node.opts.forEach((s,i)=>{
+ let row=document.createElement('div'),b=document.createElement('button'),listen=document.createElement('button'),[emoji,...rest]=s.split(' ')
+ row.className='pair';b.innerHTML='<b>'+emoji+'</b>'+rest.join(' ')+'<em>'+(i+1)+'</em>'
+ b.onclick=()=>choose(i);listen.textContent='🔊';listen.setAttribute('aria-label','Ouvir opção '+(i+1))
+ listen.onclick=()=>{solo=i;v.currentTime=node.marks[i];play()}
+ row.append(b,listen);$('opts').append(row)
+ })
+ $('hint').textContent=end?'✦　Final no álbum　✦':'🔊 Ouça a opção · Toque na figura para escolher'
+ v.src='v2/'+k+(end?p[12]:'')+'.mp3';play();scrollTo(0,0)
+}
+v.ontimeupdate=()=>{if(!node)return;$('bar').value=v.currentTime/v.duration||0
+ if(node.sub){display(v.currentTime>=node.variants[path[12]].marks[0]);return}
+ if(solo>=0&&v.currentTime>=node.marks[solo+1]-.14){v.pause();solo=-1}
+ let i=node.marks.filter(t=>v.currentTime>=t).length-1;[...$('opts').children].forEach((b,j)=>b.firstChild.classList.toggle('lit',!v.ended&&j===i))}
 v.onplay=v.onpause=()=>{ico('pause',v.paused?'play':'pause');$('pause').setAttribute('aria-label',v.paused?'Ouvir':'Pausar')}
-v.onended=()=>{v.ontimeupdate();$('hint').textContent=node.sub?'✦　Fim　✦':'Qual caminho você escolhe?'}
-v.onerror=()=>{$('hint').textContent='Áudio indisponível · toque em ▶ para tentar de novo';$('caption').hidden=false}
+v.onended=()=>{solo=-1;if(!node)return;v.ontimeupdate();$('hint').textContent=node.sub?'✦　Fim　✦':'Qual caminho você escolhe?'}
+v.onerror=()=>{$('pause').classList.add('pulse');$('hint').textContent='Áudio indisponível · toque em ▶ para tentar de novo';$('caption').hidden=false}
 function prev(){if(path)show(path.slice(0,-1))}
 $('start').onclick=()=>show('');$('resume').onclick=()=>show(saved);$('back').onclick=prev;$('home').onclick=home
-$('repeat').onclick=()=>{v.currentTime=0;play()};$('pause').onclick=()=>{if(v.error)v.load();v.paused?play():v.pause()}
+$('repeat').onclick=()=>{solo=-1;v.currentTime=0;play()};$('pause').onclick=()=>{if(v.error)v.load();v.paused?play():v.pause()}
 $('read').onclick=()=>{$('caption').hidden=!$('caption').hidden;$('read').classList.toggle('lit',!$('caption').hidden)}
-$('album').onclick=()=>{v.pause();$('list').replaceChildren();for(let k of Object.keys(book).filter(k=>book[k].sub)){let b=document.createElement('button');b.disabled=!found.has(k);b.textContent=(k[0]==='f'?'🧶 ':'🪞 ')+(b.disabled?'✧ ✧ ✧':book[k].title);b.onclick=()=>{$('modal').close();show(k)};$('list').append(b)}$('modal').showModal()}
+$('album').onclick=()=>{v.pause();$('list').replaceChildren();for(let k of Object.keys(book).filter(k=>book[k].sub)){let b=document.createElement('button');b.disabled=!found.has(k);b.textContent=(k[0]==='f'?'🧶 ':'🪞 ')+(b.disabled?'✧ ✧ ✧':book[k].title);b.onclick=()=>{$('modal').close();show(get('route'+k)||expand(k))};if(!b.disabled){let im=new Image();im.src=book[k].img+'.webp';im.alt='';b.prepend(im)}$('list').append(b)}$('modal').showModal()}
 $('close').onclick=()=>$('modal').close();stats();home()
 </script></html>
